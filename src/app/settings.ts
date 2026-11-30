@@ -9,7 +9,7 @@ type Tab = "timetable" | "grades" | "home" | "exams" | "homework" | "subjects" |
 })
 export class Settings {
   public electron = inject(Electron);
-  public view = signal<Tab>("subjects");
+  public view = signal<Tab>("home");
   public showAbout = signal<boolean>(false);
 
   public homeworkData = signal<HomeworkEntry[]>([]);
@@ -33,10 +33,14 @@ export class Settings {
   });
 
   constructor() {
-    this.initGradesData().then(() => {
-      this.initExamsData();
-      this.initHomeworkData();
-    });
+    this.initAllData();
+  }
+
+  private async initAllData() {
+    await this.initSubjectsData();
+    await this.initGradesData();
+    await Promise.all([this.initExamsData(), this.initHomeworkData()]);
+    this.initSubjectExtraData();
   }
 
   async initHomeworkData() {
