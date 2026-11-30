@@ -4,7 +4,7 @@ import { DialogService } from '../dialog/dialog-service';
 import { GradeEntry } from '../types';
 
 // TODO: show average grade for each subject with a colored circle
-// TODO: weight option
+// TODO: weight option (Klassenarbeiten,HÜ)
 
 @Component({
   selector: 'app-grades',
