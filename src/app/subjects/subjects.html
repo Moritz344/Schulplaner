@@ -1,6 +1,6 @@
 <div class="container">
   <div class="container-options">
-    <button>Neues Fach</button>
+    <button (click)="onCreateNewSubject()">Neues Fach</button>
   </div>
   <div class="subjects-container">
     @for (subject of settings.subjectData(); track $index) {
