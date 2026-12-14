@@ -54,11 +54,23 @@
             }
           </div>
         }@else {
-          <div class="info-main-text">/</div>
+          <div class="placeholder-text">Du hast für {{ settings.selectedSubject()?.name }} noch keine Noten eingetragen.</div>
         }
         </div>
         <div class="homework-container">
-        <div class="info-top-text">Hausaufgaben</div>
+        <div class="info-top-text">Offene Hausaufgaben</div>
+          <div class="homework-item-container">
+          @if (homeworkEntries().length > 0) {
+              @for (homework of homeworkEntries(); track $index) {
+                <div class="homework-item">
+                  <span> {{ homework.name }} </span>
+                  <span>{{ homework.due_date | date: 'EE dd.MM.yyyy HH:mm' }} Uhr</span>
+                </div>
+              }
+            }@else {
+              <div class="placeholder-text">Du hast für {{ settings.selectedSubject()?.name }} noch keine Hausaufgaben erstellt.</div>
+            }
+          </div>
         </div>
     </div>
   </div>

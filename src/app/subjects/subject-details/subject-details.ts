@@ -1,10 +1,14 @@
 import { Component,inject,signal } from '@angular/core';
 import { Settings } from '../../settings';
-import { ExamEntry, SubjectExtraDataEntry } from '../../types';
+import { HomeworkEntry, SubjectExtraDataEntry } from '../../types';
+import { DatePipe } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+
+// TODO: Hausaufgaben
 
 @Component({
   selector: 'app-subject-details',
-  imports: [],
+  imports: [DatePipe,FormsModule],
   templateUrl: './subject-details.html',
   styleUrl: './subject-details.css',
 })
@@ -19,16 +23,19 @@ export class SubjectDetails {
   });
   public closestExam = signal<string>("");
   public grades = signal<number[]>([]);
+  public homeworkEntries = signal<HomeworkEntry[]>([]);
 
   constructor() {
     this.setExtraSubjectData();
     this.setClosestExamData();
     this.setGrades();
+    this.getHomeworkEntries();
   }
 
   setGrades() {
-    this.grades.set(this.settings.gradesData().filter(x => x.fk_subject == this.extraSubjectData().fk_subject).map(x => x.grade))
-    console.log(this.grades());
+    this.grades.set(this.settings.gradesData()
+    .filter(x => x.fk_subject == this.extraSubjectData().fk_subject)
+    .map(x => x.grade))
   }
 
   setClosestExamData() {
@@ -44,10 +51,22 @@ export class SubjectDetails {
   }
 
   setExtraSubjectData() {
-    const extraData = this.settings.subjectExtraData().find((subject: SubjectExtraDataEntry) => subject.fk_subject == this.settings.selectedSubject()?.id);
+    const extraData = this.settings.subjectExtraData()
+    .find((subject: SubjectExtraDataEntry) => subject.fk_subject == this.settings.selectedSubject()?.id);
     if (!extraData) { return; }
+
     this.extraSubjectData.set(extraData)
     console.log(this.extraSubjectData())
+  }
+
+  getHomeworkEntries() {
+    console.log(this.settings.homeworkData());
+    const entries = this.settings.homeworkData()
+    .filter(x => x.subjectData.id == this.extraSubjectData().fk_subject && +x.completed == 0)
+    if (entries && entries.length > 0) {
+      this.homeworkEntries.set(entries);
+    }
+    console.log(entries);
   }
 
   onBack() {
