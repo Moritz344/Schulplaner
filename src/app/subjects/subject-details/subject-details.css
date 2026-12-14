@@ -47,6 +47,16 @@
   color: var(--text-muted);
 }
 
+.placeholder-text {
+  font-size: 25px;
+  width: 100%;
+  text-align: center;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+}
+
 .bottom-row-container {
   display: grid;
   grid-template-columns: repeat(1,1fr);
@@ -74,7 +84,8 @@
   border-radius: 10px;
 }
 .grade-container {
-  min-height: 0;
+  position: relative;
+  min-height: 100px;
   margin-left: -5px;
   overflow: auto;
   background-color: var(--bg-card);
@@ -90,9 +101,26 @@
   margin: 0;
 }
 
-.homework-container {
+.homework-item {
   display: flex;
+  justify-content: space-between;
+  flex-direction: row;
+  gap: 10px;
+  border-radius: 10px;
+  font-size: 20px;
+}
+
+.homework-item-container {
+  position: relative;
+  display: flex;
+  min-height: 200px;
   flex-direction: column;
+  gap: 10px;
+}
+
+
+
+.homework-container {
   margin-left: -5px;
   background-color: var(--bg-card);
   width: auto;
@@ -107,7 +135,6 @@
   display: flex;
   justify-content: center;
   font-size: 40px;
-
 }
 
 .info-bottom-text {
