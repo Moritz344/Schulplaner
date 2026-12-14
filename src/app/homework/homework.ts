@@ -28,7 +28,7 @@ export class Homework implements OnInit {
 
   public searchParams = signal<SearchParams>({
     text: "",
-    status: -1,
+    status: 0,
     fk_subject: 0
   });
   public homeworkData = computed<HomeworkEntry[]>(() => {
