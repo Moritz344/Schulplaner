@@ -157,17 +157,18 @@
       </div>
     </div>
   } @else if (dialogService.type() == "new-subject") {
+  <br>
     <div>
       <div class="new-content">
-        <input placeholder="Name">
-        <select>
+        <input [(ngModel)]="newSubject().name" placeholder="Name">
+        <select [(ngModel)]="newSubject().color">
           @for (color of settings.subjectColors(); track $index) {
-            <option>{{ color }}</option>
+            <option [value]="color.value">{{ color.name }}</option>
           }
         </select>
       </div>
         <div class="options-container">
-          <button (click)="onSaveNewSubject()">Speichern</button>
+          <button [disabled]="subjectNameAlreadyExists()" (click)="onSaveNewSubject()">Speichern</button>
           <button (click)="dialogService.close()">Abbrechen </button>
         </div>
     </div>
