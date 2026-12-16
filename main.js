@@ -76,6 +76,14 @@ ipcMain.handle("update-timetable-config", async (_,config) => {
   db.updateTimetableConfig(config);
 });
 
+ipcMain.handle("update-subject", async (_,subject) => {
+  return db.updateSubject(subject);
+});
+
+ipcMain.handle("delete-subject", async (_,id) => {
+  return db.deleteSubject(id);
+});
+
 ipcMain.handle("list-timetable", async (_,) => {
   return db.listTimetable();
 });

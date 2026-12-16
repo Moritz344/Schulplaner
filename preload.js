@@ -16,6 +16,8 @@ contextBridge.exposeInMainWorld("electronAPI", {
   resetGrades: () => ipcRenderer.invoke("reset-grades"),
   deleteGrade: (id) => ipcRenderer.invoke("delete-grade",id),
   updateHomework: (homework) => ipcRenderer.invoke("update-homework",homework),
+  updateSubject: (subject) => ipcRenderer.invoke("update-subject",subject),
+  deleteSubject: (id) => ipcRenderer.invoke("delete-subject",id),
   updateGrade: (grade) => ipcRenderer.invoke("update-grade",grade),
   newExam: (exam) => ipcRenderer.invoke("new-exam",exam),
   openExternalLink: (url) => ipcRenderer.invoke("open-external",url),

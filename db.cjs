@@ -130,6 +130,18 @@ function resetGrades() {
   db.prepare("DELETE FROM grades").run();
 }
 
+function updateSubject(subject) {
+  if (subject.id < 0) {
+    db.prepare("INSERT INTO subjects (color,name) VALUES(?,?)").run(subject.color,subject.name);
+  } else {
+    db.prepare("UPDATE subjects SET name = ?,color = ? WHERE id = ?").run(subject.name,subject.color,subject.id);
+  }
+}
+
+function deleteSubject(id) {
+  db.prepare("DELTE FROM subjects WHERE id = ?").run(id);
+}
+
 function updateGrade(grade) {
   if (grade.id > 0) {
     db.prepare("UPDATE grades SET grade = ?,fk_subject = ? WHERE id = ?").run(grade.grade,grade.fk_subject,grade.id);
@@ -204,8 +216,10 @@ module.exports = {
   listGrades,
   listSubjects,
   updateHomework,
+  updateSubject,
   updateGrade,
   deleteHomework,
+  deleteSubject,
   deleteGrade,
   newExam,
   resetGrades,
