@@ -139,7 +139,7 @@ function updateSubject(subject) {
 }
 
 function deleteSubject(id) {
-  db.prepare("DELTE FROM subjects WHERE id = ?").run(id);
+  db.prepare("DELETE FROM subjects WHERE id = ?").run(id);
 }
 
 function updateGrade(grade) {
