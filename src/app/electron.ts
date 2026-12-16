@@ -76,6 +76,10 @@ export class Electron {
     return await (window as any).electronAPI.updateGrade(grade);
   }
 
+  async updateSubject(subject: SubjectEntry) {
+    return await (window as any).electronAPI.updateSubject(subject);
+  }
+
   async updateHomework(homework: { id: number,completed: boolean}) {
     return await (window as any).electronAPI.updateHomework(homework);
   }
