@@ -21,7 +21,15 @@ export class Settings {
   public subjectExtraData = signal<SubjectExtraDataEntry[]>([])
 
   public selectedSubject = signal<SubjectEntry | null>(null);
-  public readonly subjectColors = signal<string[]>(["Schwarz","Grün","Blau","Rot","Gelb","Grau","Orange","Lila"])
+  public readonly subjectColors = signal<{ name: string; value: string }[]>([
+    { name: "Grün", value: "green" },
+    { name: "Blau", value: "blue" },
+    { name: "Rot", value: "red" },
+    { name: "Gelb", value: "yellow" },
+    { name: "Grau", value: "gray" },
+    { name: "Orange", value: "orange" },
+    { name: "Lila", value: "purple" },
+  ])
 
   public timetableConfig = signal<TimetableConfig>({
     id: 0,
