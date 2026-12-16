@@ -45,9 +45,10 @@ export interface TimetableEntry {
   room: string | null
 }
 
+type subjectColor = "gray" | "yellow" | "red" | "green" | "blue" | "purple"
 export interface SubjectEntry {
   id: number,
-  color: string,
+  color: subjectColor,
   name: string
 }
 
