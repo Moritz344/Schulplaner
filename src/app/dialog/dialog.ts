@@ -4,7 +4,7 @@ import { Settings } from '../settings';
 import { FormsModule } from '@angular/forms';
 import { DialogService } from './dialog-service';
 import { Datepicker } from '../datepicker/datepicker';
-import { HomeworkEntry,ExamEntry,GradeEntry, TimetableConfig } from '../types';
+import { HomeworkEntry,ExamEntry,GradeEntry, TimetableConfig,SubjectEntry } from '../types';
 
 @Component({
   selector: 'app-dialog',
@@ -51,6 +51,12 @@ export class Dialog implements OnInit {
   })
 
 
+  public newSubject = signal<SubjectEntry>({
+    id: -1,
+    color: "blue",
+    name: ""
+  });
+
   constructor() {
   }
 
@@ -77,7 +83,17 @@ export class Dialog implements OnInit {
     this.dialogService.close();
   }
 
-  onSaveNewSubject() {
+  subjectNameAlreadyExists() {
+    return this.settings.subjectData()
+          .some((x: SubjectEntry) => x.name == this.newSubject().name);
+  
+  }
+
+  async onSaveNewSubject() {
+    await this.electron.updateSubject(this.newSubject());
+    this.newSubject.set({ id: -1,name: "",color: "blue"})
+    this.settings.initSubjectsData();
+    this.dialogService.close();
 
   }
 
