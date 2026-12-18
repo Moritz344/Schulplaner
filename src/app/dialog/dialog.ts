@@ -1,10 +1,13 @@
-import { Component,inject, signal,OnInit, HostListener } from '@angular/core';
+import { Component, inject, signal, OnInit, HostListener } from '@angular/core';
 import { Electron } from '../electron';
-import { Settings } from '../settings';
 import { FormsModule } from '@angular/forms';
 import { DialogService } from './dialog-service';
 import { Datepicker } from '../datepicker/datepicker';
-import { HomeworkEntry,ExamEntry,GradeEntry, TimetableConfig,SubjectEntry } from '../types';
+import { HomeworkEntry, ExamEntry, GradeEntry, TimetableConfig, SubjectEntry } from '../types';
+import { SubjectsService } from '../subjects/subjects.service';
+import { GradesService } from '../grades/grades.service';
+import { HomeworkService } from '../homework/homework.service';
+import { ExamsService } from '../exams/exams.service';
 
 @Component({
   selector: 'app-dialog',
@@ -14,7 +17,10 @@ import { HomeworkEntry,ExamEntry,GradeEntry, TimetableConfig,SubjectEntry } from
 })
 export class Dialog implements OnInit {
   public electron = inject(Electron);
-  public settings = inject(Settings);
+  public subjectsService = inject(SubjectsService);
+  public gradesService = inject(GradesService);
+  public homeworkService = inject(HomeworkService);
+  public examsService = inject(ExamsService);
   public dialogService = inject(DialogService);
   public maxAmountOfCharacters = signal<number>(50);
 
@@ -70,38 +76,39 @@ export class Dialog implements OnInit {
     }
   }
 
-  onResetGrades() {
-    this.electron.resetGrades();
-    this.settings.initGradesData();
-    this.settings.averageGrade.set(0);
+  async onResetGrades() {
+    await this.electron.resetGrades();
+    await this.gradesService.initGradesData();
+    this.subjectsService.refreshSubjectExtraData(this.gradesService.gradesData(), this.examsService.examsData(), this.homeworkService.homeworkData());
     this.dialogService.close();
   }
 
-  onDeleteGrade() {
-    this.electron.deleteGrade(this.dialogService.gradeDataToEdit().id);
-    this.settings.initGradesData();
+  async onDeleteGrade() {
+    await this.electron.deleteGrade(this.dialogService.gradeDataToEdit().id);
+    await this.gradesService.initGradesData();
+    this.subjectsService.refreshSubjectExtraData(this.gradesService.gradesData(), this.examsService.examsData(), this.homeworkService.homeworkData());
     this.dialogService.close();
   }
 
   subjectNameAlreadyExists() {
-    return this.settings.subjectData()
+    return this.subjectsService.subjectData()
           .some((x: SubjectEntry) => x.name == this.newSubject().name);
   
   }
 
   async onSaveNewSubject() {
     await this.electron.updateSubject(this.newSubject());
-    this.newSubject.set({ id: -1,name: "",color: "blue"})
-    this.settings.initSubjectsData();
+    this.newSubject.set({ id: -1, name: '', color: 'blue' });
+    await this.subjectsService.initSubjectsData();
+    this.subjectsService.refreshSubjectExtraData(this.gradesService.gradesData(), this.examsService.examsData(), this.homeworkService.homeworkData());
     this.dialogService.close();
-
   }
 
-  onUpdateGrade() {
-    this.electron.updateGrade(this.dialogService.gradeDataToEdit());
-    this.settings.initGradesData();
+  async onUpdateGrade() {
+    await this.electron.updateGrade(this.dialogService.gradeDataToEdit());
+    await this.gradesService.initGradesData();
+    this.subjectsService.refreshSubjectExtraData(this.gradesService.gradesData(), this.examsService.examsData(), this.homeworkService.homeworkData());
     this.dialogService.close();
-    
   }
 
   onUpdateGradeNumber(grade: number) {
@@ -114,27 +121,30 @@ export class Dialog implements OnInit {
 
   async onAddHomework() {
     await this.electron.updateHomework(this.newHomeworkData());
-    this.settings.initHomeworkData();
+    await this.homeworkService.initHomeworkData();
+    this.subjectsService.refreshSubjectExtraData(this.gradesService.gradesData(), this.examsService.examsData(), this.homeworkService.homeworkData());
     this.dialogService.close();
   }
 
   async onAddGrade() {
     await this.electron.updateGrade(this.newGradeData());
-    this.settings.initGradesData();
+    await this.gradesService.initGradesData();
+    this.subjectsService.refreshSubjectExtraData(this.gradesService.gradesData(), this.examsService.examsData(), this.homeworkService.homeworkData());
     this.dialogService.close();
   }
 
   async onAddExam() {
     await this.electron.newExam(this.newExamData());
-    await this.settings.initExamsData();
+    await this.examsService.initExamsData();
+    this.subjectsService.refreshSubjectExtraData(this.gradesService.gradesData(), this.examsService.examsData(), this.homeworkService.homeworkData());
     this.dialogService.close();
   }
 
   async onDeleteHomework() {
-    this.electron.deleteHomework(this.dialogService.homeworkDeleteData().id)
-    this.settings.initHomeworkData();
+    await this.electron.deleteHomework(this.dialogService.homeworkDeleteData().id);
+    await this.homeworkService.initHomeworkData();
+    this.subjectsService.refreshSubjectExtraData(this.gradesService.gradesData(), this.examsService.examsData(), this.homeworkService.homeworkData());
     this.dialogService.close();
-
   }
 
 
