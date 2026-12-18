@@ -1,7 +1,7 @@
 import { Component, inject, OnInit, output, signal } from '@angular/core';
 import { Dialog } from '../dialog/dialog';
 import { Electron } from '../electron';
-import { Settings } from '../settings';
+import { AppStateService } from '../app-state.service';
 
 export interface AboutData {
   name: string;
@@ -18,7 +18,7 @@ export interface AboutData {
 })
 export class AboutDialog implements OnInit {
   public electron = inject(Electron);
-  public settings = inject(Settings);
+  public appState = inject(AppStateService);
 
   aboutData = signal<any>([]);
   close = output<void>();
@@ -27,8 +27,7 @@ export class AboutDialog implements OnInit {
     this.initData();
   }
 
-  ngOnInit(): void {
-  }
+  ngOnInit(): void {}
 
   async initData() {
     const data: any = await this.electron.getAboutData();
