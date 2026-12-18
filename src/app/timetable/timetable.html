@@ -1,6 +1,6 @@
 @if (!startSetup()) {
   <div class="container">
-    @if (settings.timetableData().length == 0) {
+    @if (timetableService.timetableData().length == 0) {
       <div class="empty-state">
         <h1>Kein Stundenplan</h1>
         <p style="margin-top: 0px">Erstelle einen Stundenplan indem du unten den "Erstellen" button anklickst</p>
@@ -30,7 +30,7 @@
                   <div class="subject-color-container">
                     <div class="slim-rect">
                       <img 
-                      [class]="subject.color"
+                      [class]="subject?.color"
                       src="dot.svg" >
                     </div>
                   <div class="lesson-content">
@@ -47,13 +47,13 @@
         }
       </div>
     }
-    @if (settings.timetableData().length > 0) {
+    @if (timetableService.timetableData().length > 0) {
       <div class="bottom">
         <button (click)="startSetup.set(true)">Anpassen</button>
       </div>
     }
 
-    @if (settings.timetableData().length == 0) {
+    @if (timetableService.timetableData().length == 0) {
       <div class="customize-panel-container">
         <div class="customize-panel">
           <span>Stundenplan erstellen:</span>

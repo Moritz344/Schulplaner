@@ -1,24 +1,25 @@
-import { Component,computed,inject,EventEmitter,Output,signal } from '@angular/core';
-import { TimetableConfig,TimetableDay,TimetableEntry } from '../../types';
+import { Component, computed, inject, EventEmitter, Output, signal } from '@angular/core';
+import { TimetableConfig, TimetableDay, TimetableEntry } from '../../types';
 import { FormsModule } from '@angular/forms';
 import { Electron } from '../../electron';
-import { Settings } from '../../settings';
 import { buildSchedule } from '../schedule';
 import { DialogService } from '../../dialog/dialog-service';
+import { TimetableService } from '../timetable.service';
+import { SubjectsService } from '../../subjects/subjects.service';
 
-type FieldType = "input" | "select"
+type FieldType = 'input' | 'select';
 
 interface Question {
-  title: string,
-  description: string,
-  hint: string,
-  answer: string | number | null,
-  field: FieldType,
-  key: keyof Omit<TimetableConfig,'id'>
-  skippable: boolean,
+  title: string;
+  description: string;
+  hint: string;
+  answer: string | number | null;
+  field: FieldType;
+  key: keyof Omit<TimetableConfig, 'id'>;
+  skippable: boolean;
 }
 
-const DAY_NAMES = ["Montag","Dienstag","Mittwoch","Donnerstag","Freitag"];
+const DAY_NAMES = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag'];
 
 @Component({
   selector: 'app-timetable-setup',
@@ -28,7 +29,8 @@ const DAY_NAMES = ["Montag","Dienstag","Mittwoch","Donnerstag","Freitag"];
 })
 export class TimetableSetup {
   public electron = inject(Electron);
-  public settings = inject(Settings);
+  public timetableService = inject(TimetableService);
+  public subjectsService = inject(SubjectsService);
   public dialog = inject(DialogService);
 
   @Output() close = new EventEmitter<void>();
@@ -39,59 +41,58 @@ export class TimetableSetup {
     start_time: null,
     end_time: null,
     break_time: null,
-    break_step: null
+    break_step: null,
   });
-
 
   public readonly maxQuestionsPerStep = signal<number>(2);
 
   public readonly questions = signal<Question[]>([
     {
-      title: "Wann beginnt bei dir der Unterricht?",
-      key: "start_time",
-      description: "",
-      hint: "z.B 8:15",
-      field: "input",
+      title: 'Wann beginnt bei dir der Unterricht?',
+      key: 'start_time',
+      description: '',
+      hint: 'z.B 8:15',
+      field: 'input',
       skippable: false,
       answer: this.timetableConfigData().start_time,
     },
     {
-      title: "Wann endet bei dir der Unterricht?",
-      key: "end_time",
-      field: "input",
-      description: "",
-      hint: "z.B 13:15",
+      title: 'Wann endet bei dir der Unterricht?',
+      key: 'end_time',
+      field: 'input',
+      description: '',
+      hint: 'z.B 13:15',
       skippable: false,
       answer: this.timetableConfigData().end_time,
     },
     {
-      title: "Wie lange geht eine Unterrichtsstunde?",
-      key: "hour_length",
-      field: "input",
-      description: "",
-      hint: "z.B 45 Minuten",
+      title: 'Wie lange geht eine Unterrichtsstunde?',
+      key: 'hour_length',
+      field: 'input',
+      description: '',
+      hint: 'z.B 45 Minuten',
       skippable: false,
       answer: this.timetableConfigData().hour_length,
     },
     {
-      title: "Wann beginnt bei dir eine Pause?",
-      key: "break_step",
-      field: "input",
-      description: "Jede 2 Stunde oder Jede 3 Stunde etc...",
-      hint: "z.B 2",
+      title: 'Wann beginnt bei dir eine Pause?',
+      key: 'break_step',
+      field: 'input',
+      description: 'Jede 2 Stunde oder Jede 3 Stunde etc...',
+      hint: 'z.B 2',
       skippable: false,
       answer: this.timetableConfigData().break_step,
     },
     {
-      title: "Wie lange geht bei dir eine Pause?",
-      key: "break_time",
-      field: "input",
-      description: "",
-      hint: "z.B 15 Minuten",
+      title: 'Wie lange geht bei dir eine Pause?',
+      key: 'break_time',
+      field: 'input',
+      description: '',
+      hint: 'z.B 15 Minuten',
       skippable: false,
       answer: this.timetableConfigData().break_time,
     },
-  ])
+  ]);
 
   public timetableData = signal<TimetableDay[]>([]);
   public readonly currentTimetableDay = signal<number>(0);
@@ -101,22 +102,22 @@ export class TimetableSetup {
 
   public currentStep = signal<number>(0);
   public readonly isFirstStep = computed(() => this.currentStep() === 0);
-  public readonly steps = signal<number>(this.questions().length);
+  public steps = signal<number>(this.questions().length);
   public startWithLessons = signal<boolean>(false);
 
   constructor() {}
 
   private createEmptyWeek(): TimetableDay[] {
-    const slots = buildSchedule(this.timetableConfigData()).map(slot => ({
+    const slots = buildSchedule(this.timetableConfigData()).map((slot) => ({
       period: slot.period,
       fk_subject: null,
-      room: ""
+      room: '',
     }));
 
     return DAY_NAMES.map((name, index) => ({
       day: index + 1,
       name,
-      slots: slots.map(slot => ({ ...slot }))
+      slots: slots.map((slot) => ({ ...slot })),
     }));
   }
 
@@ -128,7 +129,7 @@ export class TimetableSetup {
     if (this.currentStep() + 2 > this.steps()) {
       value = 1;
     }
-    this.currentStep.update(v => v + value);
+    this.currentStep.update((v) => v + value);
   }
 
   prevQuestion() {
@@ -136,21 +137,21 @@ export class TimetableSetup {
       return;
     }
     const value = 2;
-    this.currentStep.update(v => v - value);
+    this.currentStep.update((v) => v - value);
   }
 
   prevDay() {
     if (this.isFirstDay()) {
       return;
     }
-    this.currentTimetableDay.update(day => day - 1);
+    this.currentTimetableDay.update((day) => day - 1);
   }
 
   nextDay() {
     if (this.isLastDay()) {
       return;
     }
-    this.currentTimetableDay.update(day => day + 1);
+    this.currentTimetableDay.update((day) => day + 1);
   }
 
   async onSaveTimetableConfig(): Promise<boolean> {
@@ -159,14 +160,14 @@ export class TimetableSetup {
       return false;
     }
     this.timetableConfigData.update((config: any) => ({
-        ...config,
-        hour_length: this.parseNumberInput(config.hour_length),
-        break_time: this.parseNumberInput(config.break_time),
-        break_step: this.parseNumberInput(config.break_step),
+      ...config,
+      hour_length: this.parseNumberInput(config.hour_length),
+      break_time: this.parseNumberInput(config.break_time),
+      break_step: this.parseNumberInput(config.break_step),
     }));
 
     await this.electron.updateTimetableConfig(this.timetableConfigData());
-    await this.settings.initTimetableConfig();
+    await this.timetableService.initTimetableConfig();
     return true;
   }
 
@@ -181,23 +182,25 @@ export class TimetableSetup {
     return Number(match[0]);
   }
 
-
   private buildTimeTableConfigData() {
-    const merged: any = this.questions().reduce(
-      (acc: any, q) => ({ ...acc, [q.key]: q.answer }),
-      { ...this.timetableConfigData() }
-    );
+    const merged: any = this.questions().reduce((acc: any, q) => ({ ...acc, [q.key]: q.answer }), { ...this.timetableConfigData() });
     this.timetableConfigData.set(merged);
   }
 
   private fieldsAreEmptyForTimetableConfig() {
-    return this.timetableConfigData().hour_length == null || this.timetableConfigData().start_time == null || this.timetableConfigData().end_time == null || this.timetableConfigData().break_step == null || this.timetableConfigData().break_time == null;
+    return (
+      this.timetableConfigData().hour_length == null ||
+      this.timetableConfigData().start_time == null ||
+      this.timetableConfigData().end_time == null ||
+      this.timetableConfigData().break_step == null ||
+      this.timetableConfigData().break_time == null
+    );
   }
 
   async finishTimetableConfigQuestions() {
     const isSaved = await this.onSaveTimetableConfig();
     if (!isSaved) {
-      this.dialog.open("Felder ausfüllen!","timetableconfig-save-error")
+      this.dialog.open('Felder ausfüllen!', 'timetableconfig-save-error');
       return;
     }
     this.timetableData.set(this.createEmptyWeek());
@@ -212,10 +215,10 @@ export class TimetableSetup {
 
   private async saveTimetable() {
     const schedule = buildSchedule(this.timetableConfigData());
-    const entries: TimetableEntry[] = this.timetableData().flatMap(day =>
+    const entries: TimetableEntry[] = this.timetableData().flatMap((day) =>
       day.slots
-        .filter(slot => slot.fk_subject != null)
-        .map(slot => {
+        .filter((slot) => slot.fk_subject != null)
+        .map((slot) => {
           let room: string | null = null;
           if (slot.room) {
             room = slot.room;
@@ -225,11 +228,10 @@ export class TimetableSetup {
             fk_subject: slot.fk_subject,
             start_time: schedule[slot.period - 1].start,
             end_time: schedule[slot.period - 1].end,
-            room
+            room,
           };
-        })
+        }),
     );
-    await this.settings.saveTimetable(entries);
+    await this.timetableService.saveTimetable(entries);
   }
-
 }

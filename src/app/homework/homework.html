@@ -9,7 +9,7 @@
         </select>
         <select [ngModel]="searchParams().fk_subject" (ngModelChange)="updateSearchParams({ fk_subject: $event })">
           <option [ngValue]="0">Alle</option>
-          @for (subject of settings.subjectData(); track $index) {
+          @for (subject of subjectsService.subjectData(); track $index) {
             <option [ngValue]="subject.id">{{ subject.name }}</option>
           }
         </select>

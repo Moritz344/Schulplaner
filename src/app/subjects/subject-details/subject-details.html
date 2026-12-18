@@ -3,10 +3,10 @@
   <div class="top-container">
     <div class="slim-rect">
       <img class="item-icon"
-      [class]="settings.selectedSubject()?.color"
+      [class]="subjectsService.selectedSubject()?.color"
       src="dot.svg">
     </div>
-      <span style="font-size: 35px">{{ settings.selectedSubject()?.name }}</span>
+      <span style="font-size: 35px">{{ subjectsService.selectedSubject()?.name }}</span>
   </div>
   <div class="top-row-container">
     <div class="info-container">
@@ -46,11 +46,11 @@
       @if (grades().length > 0) {
           <div class="grade-grid">
             @for (grade of grades(); track $index) {
-              <div class="grade-item"><span [class]="'circle-' + settings.getGradeColor(grade)">{{ grade }}</span></div>
+              <div class="grade-item"><span [class]="'circle-' + gradesService.getGradeColor(grade)">{{ grade }}</span></div>
             }
           </div>
         }@else {
-          <div class="placeholder-text">Du hast für {{ settings.selectedSubject()?.name }} noch keine Noten eingetragen.</div>
+          <div class="placeholder-text">Du hast für {{ subjectsService.selectedSubject()?.name }} noch keine Noten eingetragen.</div>
         }
         </div>
         <div class="homework-container">
@@ -64,7 +64,7 @@
                 </div>
               }
             }@else {
-              <div class="placeholder-text">Du hast für {{ settings.selectedSubject()?.name }} noch keine Hausaufgaben erstellt.</div>
+              <div class="placeholder-text">Du hast für {{ subjectsService.selectedSubject()?.name }} noch keine Hausaufgaben erstellt.</div>
             }
           </div>
         </div>

@@ -1,7 +1,8 @@
-import { Component,inject,signal,OnInit } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { DialogService } from '../dialog/dialog-service';
-import { Settings } from '../settings';
 import { SubjectEntry } from '../types';
+import { SubjectsService } from './subjects.service';
+import { AppStateService } from '../app-state.service';
 
 // TODO: create new subject
 
@@ -12,27 +13,23 @@ import { SubjectEntry } from '../types';
   styleUrl: './subjects.css',
 })
 export class Subjects implements OnInit {
-  public settings = inject(Settings);
+  public subjectsService = inject(SubjectsService);
   public dialog = inject(DialogService);
+  public appState = inject(AppStateService);
 
   constructor() {
-    this.settings.initSubjectsData();
+    this.subjectsService.initSubjectsData();
   }
 
-  ngOnInit(): void {
-  }
+  ngOnInit(): void {}
 
   onCreateNewSubject() {
-    this.dialog.open("Neues Fach","new-subject");
+    this.dialog.open('Neues Fach', 'new-subject');
     this.dialog.show.set(true);
   }
 
   onViewSubjectDetails(subject: SubjectEntry | null) {
-    this.settings.selectedSubject.set(subject);
-    this.settings.view.set("subject-details")
+    this.subjectsService.selectedSubject.set(subject);
+    this.appState.view.set('subject-details');
   }
-
-
-
-
 }

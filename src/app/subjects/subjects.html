@@ -3,7 +3,7 @@
     <button (click)="onCreateNewSubject()">Neues Fach</button>
   </div>
   <div class="subjects-container">
-    @for (subject of settings.subjectData(); track $index) {
+    @for (subject of subjectsService.subjectData(); track $index) {
       <div (click)="onViewSubjectDetails(subject)" class="subject-block">
         <div class="subject-color">
           <div class="slim-rect">
@@ -15,7 +15,7 @@
         <div  class="subject-content">
           <span>{{ subject.name }}</span>
           <div class="bottom-content">
-            @for (info of settings.subjectExtraData(); track $index) {
+            @for (info of subjectsService.subjectExtraData(); track $index) {
               @if (info.fk_subject == subject.id) {
               <span>
                 @if (info.grades > 0) {

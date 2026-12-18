@@ -25,7 +25,7 @@
             <div class="lesson-item">
               <span>{{ p.period }}. Stunde</span>
               <select [(ngModel)]="p.fk_subject">
-                @for (s of settings.subjectData(); track s.id) {
+                @for (s of subjectsService.subjectData(); track s.id) {
                     <option [ngValue]="s.id">{{ s.name }}</option>
                 }
               </select>
