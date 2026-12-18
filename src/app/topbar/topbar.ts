@@ -1,6 +1,6 @@
 import { Component,inject,signal,OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Settings } from '../settings';
+import { AppStateService } from '../app-state.service';
 import { Menu } from './menu/menu'
 import { Electron } from '../electron';
 
@@ -11,7 +11,7 @@ import { Electron } from '../electron';
   styleUrl: './topbar.css',
 })
 export class Topbar implements OnInit {
-  public settings = inject(Settings);
+  public appState = inject(AppStateService);
   public router = inject(Router);
   private route = inject(ActivatedRoute);
   public electron = inject(Electron);
