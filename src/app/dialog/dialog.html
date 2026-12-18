@@ -12,7 +12,7 @@
         <textarea [(ngModel)]="newHomeworkData().name" spellcheck="false"></textarea>
         <span>Fach</span>
         <select [(ngModel)]="newHomeworkData().fk_subject" style="font-size: 20px">
-          @for (subject of settings.subjectData(); track $index) {
+          @for (subject of subjectsService.subjectData(); track $index) {
           <option [value]="subject.id">{{ subject.name }}</option>
           }
         </select>
@@ -42,7 +42,7 @@
         <textarea [(ngModel)]="newExamData().description" spellcheck="false"></textarea>
         <span>Fach</span>
         <select [(ngModel)]="newExamData().fk_subject" style="font-size: 20px">
-        @for (subject of settings.subjectData(); track $index) {
+        @for (subject of subjectsService.subjectData(); track $index) {
           <option [value]="subject.id">{{ subject.name }}</option>
         }
         </select>
@@ -61,19 +61,19 @@
   }@else if (dialogService.type() == "new-grade") {
     <div>
       <div class="new-content">
-        <span style="margin-left: 20px">Note</span>
+        <span >Note</span>
         <div class="grade-container">
           @for (g of grades(); track $index) {
             <div class="grade-item">
               @if (newGradeData().grade == 0) {
                 <button 
                 (click)="onSelectGrade(g)"
-                [class]="settings.getGradeColor(g)"
+                [class]="gradesService.getGradeColor(g)"
                 >{{ g }}</button>
               }@else if (newGradeData().grade == g) {
                 <button 
                 (click)="onSelectGrade(g)"
-                [class]="settings.getGradeColor(g)"
+                [class]="gradesService.getGradeColor(g)"
                 [class.gray]="g != newGradeData().grade"
                 >{{ g }}</button>
               }@else if (newGradeData().grade != g) {
@@ -84,9 +84,9 @@
             </div>
           }
         </div>
-        <span style="margin-left: 20px">Fach</span>
-        <select [(ngModel)]="newGradeData().fk_subject" style="width: 350px;margin-left: 20px" >
-        @for (subject of settings.subjectData(); track $index) {
+        <span>Fach</span>
+        <select [(ngModel)]="newGradeData().fk_subject" style="width: 100%" >
+        @for (subject of subjectsService.subjectData(); track $index) {
           <option [value]="subject.id">{{ subject.name }}</option>
         }
         </select>
@@ -109,11 +109,11 @@
             <div class="grade-item">
               @if (dialogService.gradeDataToEdit().grade == 0) {
                 <button 
-                [class]="settings.getGradeColor(g)"
+                [class]="gradesService.getGradeColor(g)"
                 >{{ g }}</button>
               }@else if (dialogService.gradeDataToEdit().grade == g) {
                 <button 
-                [class]="settings.getGradeColor(g)"
+                [class]="gradesService.getGradeColor(g)"
                 [class.gray]="g != newGradeData().grade"
                 >{{ g }}</button>
               }@else if (dialogService.gradeDataToEdit().grade != g) {
@@ -126,7 +126,7 @@
         </div>
         <span>Fach</span>
         <select [(ngModel)]="dialogService.gradeDataToEdit().fk_subject">
-          @for (s of settings.subjectData(); track $index) {
+          @for (s of subjectsService.subjectData(); track $index) {
             <option [value]="s.id">{{ s.name }}</option>
           }
         </select>
@@ -162,7 +162,7 @@
       <div class="new-content">
         <input [(ngModel)]="newSubject().name" placeholder="Name">
         <select [(ngModel)]="newSubject().color">
-          @for (color of settings.subjectColors(); track $index) {
+          @for (color of subjectsService.subjectColors(); track $index) {
             <option [value]="color.value">{{ color.name }}</option>
           }
         </select>
