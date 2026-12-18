@@ -1,6 +1,6 @@
-import { Component, EventEmitter,Output,inject } from '@angular/core';
+import { Component, EventEmitter, Output, inject } from '@angular/core';
 import { Electron } from '../../electron';
-import { Settings } from '../../settings';
+import { AppStateService } from '../../app-state.service';
 
 @Component({
   selector: 'app-menu',
@@ -12,7 +12,7 @@ export class Menu {
   @Output() close = new EventEmitter<void>();
 
   private electron = inject(Electron);
-  private settings = inject(Settings);
+  private appState = inject(AppStateService);
 
   constructor() {}
 
@@ -21,11 +21,10 @@ export class Menu {
   }
 
   onAbout() {
-    this.settings.showAbout.set(true);
+    this.appState.showAbout.set(true);
   }
 
   onExitProgram() {
     this.electron.exit();
   }
-
 }
