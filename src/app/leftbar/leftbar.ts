@@ -1,5 +1,5 @@
-import { Component,signal,inject } from '@angular/core';
-import { Settings } from '../settings';
+import { Component, inject } from '@angular/core';
+import { AppStateService } from '../app-state.service';
 
 @Component({
   selector: 'app-leftbar',
@@ -8,7 +8,6 @@ import { Settings } from '../settings';
   styleUrl: './leftbar.css',
 })
 export class Leftbar {
-  public settings = inject(Settings);
+  public appState = inject(AppStateService);
   constructor() {}
-
 }

@@ -1,16 +1,16 @@
 <div class="container">
   <div class="container-item">
-    <button (click)="settings.view.set('home')" [class.selected]="settings.view() == 'home'"><img class="item-icon" src="today.svg">
+    <button (click)="appState.view.set('home')" [class.selected]="appState.view() == 'home'"><img class="item-icon" src="today.svg">
       <span>Home</span></button>
-    <button (click)="settings.view.set('timetable')" [class.selected]="settings.view() == 'timetable'"><img class="item-icon" src="timetable.svg">
+    <button (click)="appState.view.set('timetable')" [class.selected]="appState.view() == 'timetable'"><img class="item-icon" src="timetable.svg">
       <span>Stundenplan</span></button>
-    <button (click)="settings.view.set('homework')" [class.selected]="settings.view() == 'homework'"><img class="item-icon" src="homework.svg">
+    <button (click)="appState.view.set('homework')" [class.selected]="appState.view() == 'homework'"><img class="item-icon" src="homework.svg">
       <span>Hausaufgaben</span></button>
-    <button (click)="settings.view.set('exams')" [class.selected]="settings.view() == 'exams'"><img class="item-icon" src="exams.svg">
+    <button (click)="appState.view.set('exams')" [class.selected]="appState.view() == 'exams'"><img class="item-icon" src="exams.svg">
       <span>Prüfungen</span></button>
-    <button (click)="settings.view.set('subjects')" [class.selected]="settings.view() == 'subjects'"><img class="item-icon" src="subjects.svg">
+    <button (click)="appState.view.set('subjects')" [class.selected]="appState.view() == 'subjects'"><img class="item-icon" src="subjects.svg">
       <span>Fächer</span></button>
-    <button (click)="settings.view.set('grades')" [class.selected]="settings.view() == 'grades'"><img class="item-icon" src="grades.svg">
+    <button (click)="appState.view.set('grades')" [class.selected]="appState.view() == 'grades'"><img class="item-icon" src="grades.svg">
       <span>Noten</span></button>
 
   </div>
