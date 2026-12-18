@@ -1,22 +1,22 @@
 <app-topbar></app-topbar>
 <app-leftbar></app-leftbar>
 
-@if (settings.view() == "home") {
+@if (appState.view() == "home") {
   <app-dashboard></app-dashboard>
-}@else if (settings.view() == "timetable") {
+}@else if (appState.view() == "timetable") {
   <app-timetable></app-timetable>
-} @else if (settings.view() == "exams") {
+} @else if (appState.view() == "exams") {
   <app-exams></app-exams>
-} @else if (settings.view() == "grades") {
+} @else if (appState.view() == "grades") {
   <app-grades></app-grades>
-} @else if (settings.view() == "homework") {
+} @else if (appState.view() == "homework") {
   <app-homework></app-homework>
-} @else if (settings.view() == "subjects") {
+} @else if (appState.view() == "subjects") {
   <app-subjects></app-subjects>
-} @else if (settings.view() == "subject-details") {
+} @else if (appState.view() == "subject-details") {
   <app-subject-details></app-subject-details>
 }
 
 
-<app-about-dialog (close)="settings.showAbout.set(false)"></app-about-dialog>
+<app-about-dialog (close)="appState.showAbout.set(false)"></app-about-dialog>
 
