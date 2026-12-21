@@ -2,9 +2,6 @@
 <div class="screen"></div>
 <div class="container" animate.enter="enter-popup" animate.leave="leave-popup">
   <h1 class="header">{{ dialogService.header() }}</h1>
-  <div class="close">
-    <button (click)="dialogService.close()"><img src="close.svg"></button>
-  </div>
   @if (dialogService.type() == "new-homework") {
     <div class="new-homework-container">
       <div class="new-content">
@@ -25,16 +22,25 @@
       </div>
     </div>
   }@else if (dialogService.type() == "delete-homework") {
+      <div>
+          <div class="content">
+            <span>Bist du sicher das du die Hausaufgabe mit dem Titel <br> "{{ dialogService.homeworkDeleteData()!.name }}" löschen willst?</span>
+          </div>
+        <div class="options-container">
+          <button (click)="onDeleteHomework()" class="delete">Löschen</button>
+          <button (click)="dialogService.close()">Abbrechen</button>
+        </div>
+      </div>
+  }@else if (dialogService.type() == "delete-subject") {
     <div>
       <div class="content">
-        <span>Bist du sicher das du die  Hausaufgabe mit dem Titel <br> "{{ dialogService.homeworkDeleteData().name }}" löschen willst?</span>
+        <span>Bist du sicher das du das Fach <br> "{{ dialogService.subjectDeleteData()!.name }}" löschen willst?</span>
       </div>
       <div class="options-container">
-        <button (click)="onDeleteHomework()" class="delete-homework-button">Löschen</button>
+        <button (click)="onDeleteSubject()" class="delete">Löschen</button>
         <button (click)="dialogService.close()">Abbrechen</button>
       </div>
     </div>
- 
   }@else if (dialogService.type() == "new-exam") {
     <div>
       <div class="new-content">
@@ -101,22 +107,23 @@
     </div>
     
   }@else if (dialogService.type() == "edit-grade") {
+    @if (dialogService.gradeDataToEdit(); as gradeEditData) {
     <div>
       <div class="new-content">
         <span>Note ändern</span>
         <div class="grade-container">
           @for (g of grades(); track $index) {
             <div class="grade-item">
-              @if (dialogService.gradeDataToEdit().grade == 0) {
+              @if (gradeEditData.grade == 0) {
                 <button 
                 [class]="gradesService.getGradeColor(g)"
                 >{{ g }}</button>
-              }@else if (dialogService.gradeDataToEdit().grade == g) {
+              }@else if (gradeEditData.grade == g) {
                 <button 
                 [class]="gradesService.getGradeColor(g)"
                 [class.gray]="g != newGradeData().grade"
                 >{{ g }}</button>
-              }@else if (dialogService.gradeDataToEdit().grade != g) {
+              }@else if (gradeEditData.grade != g) {
                 <button 
                 (click)="onUpdateGradeNumber(g) "
                 class="gray">{{ g }}</button>
@@ -125,25 +132,26 @@
           }
         </div>
         <span>Fach</span>
-        <select [(ngModel)]="dialogService.gradeDataToEdit().fk_subject">
-          @for (s of subjectsService.subjectData(); track $index) {
+        <select [(ngModel)]="gradeEditData.fk_subject">
+          @for (s of subjectsService.subjectData()!; track $index) {
             <option [value]="s.id">{{ s.name }}</option>
           }
         </select>
       </div>
       <div class="options-container">
         <button (click)="onUpdateGrade()">Note Speichern</button>
-        <button (click)="onDeleteGrade()" class="delete-homework-button">Note Löschen</button>
+        <button (click)="onDeleteGrade()" class="delete">Note Löschen</button>
         <button (click)="dialogService.close()">Abbrechen </button>
       </div>
     </div>
+    }
   }@else if (dialogService.type() == "reset-grades") {
     <div>
       <div class="content">
         <span>Bist du sicher das du <strong>alle Noten</strong> zurücksetzen willst?</span>
       </div>
       <div class="options-container">
-        <button (click)="onResetGrades()" class="delete-homework-button">Löschen</button>
+        <button (click)="onResetGrades()" class="delete">Löschen</button>
         <button (click)="dialogService.close()">Abbrechen </button>
       </div>
     </div>

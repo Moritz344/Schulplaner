@@ -153,11 +153,3 @@ input,select {
 }
 
 
-
-.delete-homework-button {
-  background-color: var(--danger) ;
-}
-.delete-homework-button:hover {
-  background-color: var(--danger-hover)
-}
-
