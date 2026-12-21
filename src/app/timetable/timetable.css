@@ -95,12 +95,13 @@
 }
 
 .lesson-subject {
+  display: flex;
+  overflow-wrap: break-word;
+  word-break: break-all;
   font-size: 14px;
-  font-weight: 600;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  height: 100%;
 }
+
 
 .lesson-room {
   font-size: 11px;
