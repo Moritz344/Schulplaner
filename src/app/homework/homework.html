@@ -1,5 +1,4 @@
-<div class="container">
-  <div class="homework-container">
+<div class="page-layout">
     <div class="container-options">
       <div class="container-options-left">
         <select [ngModel]="searchParams().status" (ngModelChange)="updateSearchParams({ status: $event })">
@@ -28,6 +27,7 @@
       </div>
       <button (click)="onAddHomework()">Neue Hausaufgabe</button>
     </div>
+  <div class="page-list">
     @if (homeworkData().length > 0) {
       @for (h of homeworkData(); track $index) {
       <div style="background-color: var(--bg-card);padding: 10px;border-radius: 10px">
@@ -49,7 +49,7 @@
               }@else {
                 <span>{{ h.due_date | date:'dd.MM.yyyy HH:mm' }}</span>
               }
-              <button class="delete-homework" title="Hausaufgabe archivieren" (click)="onDeleteHomework(h)"><img src="delete.svg"></button>
+              <button class="delete-homework delete" title="Hausaufgabe archivieren" (click)="onDeleteHomework(h)"><img src="delete.svg"></button>
             </div>
           </div>
         </div>
