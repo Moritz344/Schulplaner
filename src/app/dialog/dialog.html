@@ -176,7 +176,7 @@
         </select>
       </div>
         <div class="options-container">
-          <button [disabled]="subjectNameAlreadyExists()" (click)="onSaveNewSubject()">Speichern</button>
+          <button [disabled]="checkNewSubjectErrors()" (click)="onSaveNewSubject()">Speichern</button>
           <button (click)="dialogService.close()">Abbrechen </button>
         </div>
     </div>

@@ -93,9 +93,15 @@ export class Dialog implements OnInit {
     this.dialogService.close();
   }
 
-  subjectNameAlreadyExists() {
-    return this.subjectsService.subjectData()
-          .some((x: SubjectEntry) => x.name == this.newSubject().name);
+  checkNewSubjectErrors() {
+    const nameExists = this.subjectsService.subjectData()
+          .some((x: SubjectEntry) => x.name == this.newSubject().name)
+
+    if (nameExists || this.newSubject().name == "") {
+      return true
+    }
+
+    return false
   
   }
 
