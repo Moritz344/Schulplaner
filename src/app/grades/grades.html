@@ -10,8 +10,8 @@
     </button>
   </div>
   <div class="container-options">
-    <button class="reset-grade" (click)="onRemoveGrades()" [disabled]="gradesService.gradesData().length == 0">Alle Noten zurücksetzen</button>
     <button class="new-grade" (click)="onNewGrade()">Neue Note Eintragen</button>
+    <button class="reset-grade delete" (click)="onRemoveGrades()" [disabled]="gradesService.gradesData().length == 0">Alle Noten zurücksetzen</button>
   </div>
   <div class="grades-container">
     @for (s of subjectsService.subjectData(); track $index) {

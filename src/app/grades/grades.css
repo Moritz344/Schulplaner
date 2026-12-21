@@ -92,10 +92,6 @@
 .reset-grade {
   padding: 10px;
   margin-bottom: 10px;
-  background-color: var(--danger);
-}
-.reset-grade:hover{
-  background-color: var(--danger-hover);
 }
 
 
