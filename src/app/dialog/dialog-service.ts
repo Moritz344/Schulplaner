@@ -1,5 +1,5 @@
 import { Injectable,signal,inject } from '@angular/core';
-import { HomeworkEntry,GradeEntry } from '../types';
+import { HomeworkEntry,GradeEntry, SubjectEntry } from '../types';
 
 @Injectable({
   providedIn: 'root',
@@ -9,19 +9,11 @@ export class DialogService {
   public type = signal<string>("");
   public header = signal<string>("");
 
-  public gradeDataToEdit = signal<GradeEntry>({
-    fk_subject: -1,
-    grade: 0,
-    id: 0
-  });
+  public gradeDataToEdit = signal<GradeEntry | null>(null);
 
-  public homeworkDeleteData = signal<HomeworkEntry>({
-    id: 0,
-    fk_subject: 0,
-    name: "",
-    due_date: 0,
-    completed: false
-  });
+  public homeworkDeleteData = signal<HomeworkEntry | null>(null);
+
+  public subjectDeleteData = signal<SubjectEntry | null>(null);
 
   open(header: string,type: string) {
     this.header.set(header);
@@ -32,18 +24,9 @@ export class DialogService {
   reset() {
     this.type.set("");
     this.header.set("");
-    this.homeworkDeleteData.set({
-      id: 0,
-      fk_subject: 0,
-      name: "",
-      due_date: 0,
-      completed: false
-    });
-    this.gradeDataToEdit.set({
-      fk_subject: -1,
-      grade: 0,
-      id: 0
-    });
+    this.homeworkDeleteData.set(null);
+    this.gradeDataToEdit.set(null);
+    this.subjectDeleteData.set(null);
   }
 
   close() {
