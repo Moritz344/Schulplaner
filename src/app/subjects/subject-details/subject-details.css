@@ -10,7 +10,16 @@
   display: flex;
   flex-direction: column;
   user-select: none;
+  overflow: hidden;
 }
+
+.top-container-right {
+  display: flex;
+  flex-direction: row;
+  justify-content: right;
+  flex: 1;
+}
+
 
 .slim-rect img {
   display: inline-block;
@@ -31,7 +40,6 @@
   
   
   
-
 .info-container {
   display: flex;
   flex-direction: column;
@@ -65,7 +73,7 @@
   min-height: 0;
   gap: 10px;
   border-radius: 10px;
-  padding: 7px;
+  padding: 4px;
 }
 
 .top-row-container {
@@ -113,7 +121,6 @@
 .homework-item-container {
   position: relative;
   display: flex;
-  min-height: 200px;
   flex-direction: column;
   gap: 10px;
 }
@@ -137,11 +144,6 @@
   font-size: 40px;
 }
 
-.info-bottom-text {
-
-}
-
-
 
 .left-arrow {
   filter: brightness(0) invert(1);
@@ -158,6 +160,4 @@
 }
 
 .top-container button {
-  display: flex;
-  justify-content: center;
 }

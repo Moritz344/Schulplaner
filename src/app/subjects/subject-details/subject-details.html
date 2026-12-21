@@ -7,6 +7,9 @@
       src="dot.svg">
     </div>
       <span style="font-size: 35px">{{ subjectsService.selectedSubject()?.name }}</span>
+      <div class="top-container-right">
+        <button (click)="onDeleteSubject()" class="delete">Fach löschen</button>
+      </div>
   </div>
   <div class="top-row-container">
     <div class="info-container">
@@ -14,8 +17,6 @@
         <div class="info-main-text">
         @if (extraSubjectData().averageGrade != 0) {
           {{ extraSubjectData()?.averageGrade }}
-        }@else {
-          /
         }
         </div>
     </div>
@@ -32,8 +33,6 @@
     <div class="info-main-text">
     @if (closestExam()) {
       {{ closestExam() }}
-    } @else {
-      /
     }
     </div>
    </div>
@@ -49,22 +48,18 @@
               <div class="grade-item"><span [class]="'circle-' + gradesService.getGradeColor(grade)">{{ grade }}</span></div>
             }
           </div>
-        }@else {
-          <div class="placeholder-text">Du hast für {{ subjectsService.selectedSubject()?.name }} noch keine Noten eingetragen.</div>
         }
         </div>
         <div class="homework-container">
         <div class="info-top-text">Offene Hausaufgaben</div>
           <div class="homework-item-container">
-          @if (homeworkEntries().length > 0) {
+          @if (homeworkEntries() && homeworkEntries().length > 0) {
               @for (homework of homeworkEntries(); track $index) {
                 <div class="homework-item">
                   <span> {{ homework.name }} </span>
                   <span>{{ homework.due_date | date: 'EE dd.MM.yyyy HH:mm' }} Uhr</span>
                 </div>
               }
-            }@else {
-              <div class="placeholder-text">Du hast für {{ subjectsService.selectedSubject()?.name }} noch keine Hausaufgaben erstellt.</div>
             }
           </div>
         </div>

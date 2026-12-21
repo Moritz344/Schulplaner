@@ -7,8 +7,7 @@ import { GradesService } from '../../grades/grades.service';
 import { HomeworkService } from '../../homework/homework.service';
 import { ExamsService } from '../../exams/exams.service';
 import { AppStateService } from '../../app-state.service';
-
-// TODO: Hausaufgaben
+import { DialogService } from '../../dialog/dialog-service';
 
 @Component({
   selector: 'app-subject-details',
@@ -22,6 +21,7 @@ export class SubjectDetails {
   public homeworkService = inject(HomeworkService);
   public examsService = inject(ExamsService);
   public appState = inject(AppStateService);
+  public dialogService = inject(DialogService);
 
   public extraSubjectData = signal<SubjectExtraDataEntry>({
     fk_subject: 0,
@@ -72,11 +72,16 @@ export class SubjectDetails {
     this.extraSubjectData.set(extraData);
   }
 
+  onDeleteSubject() {
+    this.dialogService.subjectDeleteData.set(this.subjectsService.selectedSubject());
+    this.dialogService.open("Fach löschen","delete-subject");
+  }
+
   getHomeworkEntries() {
     const entries = this.homeworkService
       .homeworkData()
       .filter((x) => x.subjectData?.id == this.extraSubjectData().fk_subject && +x.completed == 0);
-    if (entries && entries.length > 0) {
+    if (entries) {
       this.homeworkEntries.set(entries);
     }
   }
