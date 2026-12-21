@@ -72,5 +72,6 @@ export class Homework implements OnInit {
       id: homework.id,
       completed: homework.completed,
     });
+    this.homeworkService.initHomeworkData();
   }
 }
