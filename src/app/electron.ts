@@ -40,6 +40,10 @@ export class Electron {
     return (window as any).electronAPI.deleteGrade(id);
   }
 
+  deleteSubject(id: number) {
+    return (window as any).electronAPI.deleteSubject(id);
+  }
+
   resetGrades() {
     return (window as any).electronAPI.resetGrades();
   }
