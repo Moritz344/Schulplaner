@@ -5,12 +5,16 @@
 > [!IMPORTANT]
 > **Die App ist noch in Entwicklung**
 
-<img width="1240" height="869" alt="1" src="https://github.com/user-attachments/assets/925e8510-3d5c-487c-b101-016fa9d3d13b" />  
+
+<img width="1230" height="807" alt="home" src="https://github.com/user-attachments/assets/8afedefb-016e-4cd8-9f64-c45e9f377a1a" />
 
 <details>
     <summary>Mehr Screenshots</summary>
-    <img width="1242" height="870" alt="2" src="https://github.com/user-attachments/assets/b4891ccd-dd3a-466d-a502-65b99aef5296" />
-    <img width="1238" height="870" alt="3" src="https://github.com/user-attachments/assets/1ab21a99-d19c-4301-96e7-8ca3b87031d3" />
-    <img width="1280" height="880" alt="4" src="https://github.com/user-attachments/assets/db637c98-8796-45bd-9fcb-8eef701ef07e" />
-    
+    <img width="1230" height="816" alt="timetable" src="https://github.com/user-attachments/assets/04ae6432-6fea-4f2e-9969-0bde28e49f33" />
+    <img width="1227" height="808" alt="homework" src="https://github.com/user-attachments/assets/5a5f43fc-f8eb-44ae-b246-5074ea1ba491" />
+    <img width="1228" height="807" alt="exams" src="https://github.com/user-attachments/assets/c708f326-5342-4b90-aeab-265b0e975963" />
+    <img width="1227" height="808" alt="subjects" src="https://github.com/user-attachments/assets/7996f831-5d37-49cc-9441-5d381cb3ad21" />
+    <img width="1224" height="806" alt="grades" src="https://github.com/user-attachments/assets/ee14d27e-b953-46ca-94ee-5b19cf05f188" />
+
+
 </details>
