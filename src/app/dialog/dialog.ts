@@ -107,9 +107,9 @@ export class Dialog implements OnInit {
 
   async onSaveNewSubject() {
     await this.electron.updateSubject(this.newSubject());
-    this.newSubject.set({ id: -1, name: '', color: 'blue' });
     await this.subjectsService.initSubjectsData();
     this.subjectsService.refreshSubjectExtraData(this.gradesService.gradesData(), this.examsService.examsData(), this.homeworkService.homeworkData());
+    this.reset();
     this.dialogService.close();
   }
 
@@ -132,6 +132,7 @@ export class Dialog implements OnInit {
     await this.electron.updateHomework(this.newHomeworkData());
     await this.homeworkService.initHomeworkData();
     this.subjectsService.refreshSubjectExtraData(this.gradesService.gradesData(), this.examsService.examsData(), this.homeworkService.homeworkData());
+    this.reset();
     this.dialogService.close();
   }
 
@@ -139,6 +140,7 @@ export class Dialog implements OnInit {
     await this.electron.updateGrade(this.newGradeData());
     await this.gradesService.initGradesData();
     this.subjectsService.refreshSubjectExtraData(this.gradesService.gradesData(), this.examsService.examsData(), this.homeworkService.homeworkData());
+    this.reset();
     this.dialogService.close();
   }
 
@@ -146,7 +148,42 @@ export class Dialog implements OnInit {
     await this.electron.newExam(this.newExamData());
     await this.examsService.initExamsData();
     this.subjectsService.refreshSubjectExtraData(this.gradesService.gradesData(), this.examsService.examsData(), this.homeworkService.homeworkData());
+    this.reset();
     this.dialogService.close();
+  }
+
+  reset() {
+    this.newHomeworkData.set({
+      id: -1,
+      name: "",
+      due_date: 0,
+      completed: false,
+      fk_subject: 1
+    });
+    this.newExamData.set({
+      id: -1,
+      description: "",
+      date: 0,
+      fk_subject: 1
+    });
+    this.newGradeData.set({
+      id: -1,
+      fk_subject: 0,
+      grade: 0
+    });
+    this.newTimetableConfig.set({
+      id: 0,
+      hour_length: null,
+      start_time: null,
+      end_time: null,
+      break_time: null,
+      break_step: null
+    });
+    this.newSubject.set({
+      id: -1,
+      color: "blue",
+      name: ""
+    });
   }
 
   async onDeleteHomework() {
