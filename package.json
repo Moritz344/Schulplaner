@@ -6,6 +6,7 @@
   "main": "main.js",
   "scripts": {
     "ng": "ng",
+    "build:electron": "ng build --configuration production --base-href ./ && electron-builder --linux AppImage",
     "release": "standard-version",
     "start": "concurrently \"ng serve\" \"wait-on http://localhost:4200 && npm run electron-dev\"",
     "electron-dev": "cross-env ELECTRON_DEV=true electron .",
@@ -24,6 +25,11 @@
         }
       }
     ]
+  },
+  "build": {
+    "directories": {
+      "output": "release"
+    }
   },
   "private": true,
   "packageManager": "npm@11.19.0",
