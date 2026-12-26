@@ -27,7 +27,7 @@ export class Exams {
 
   public searchParams = signal<SearchParams>({
     text: '',
-    status: 0,
+    status: 2,
     fk_subject: 0,
   });
   public examsData = computed<ExamEntry[]>(() => {
