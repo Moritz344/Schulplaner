@@ -160,8 +160,16 @@ button:disabled {
   filter: brightness(0) saturate(100%) invert(41%) sepia(50.1%) saturate(318.8%) hue-rotate(74.7deg) brightness(129.5%) contrast(144.6%);
 }
 
+.slim-rect img.purple {
+  filter: brightness(0) saturate(100%) invert(26.1%) sepia(75.6%) saturate(2378.7%) hue-rotate(250.4deg) brightness(123.8%) contrast(93.7%);
+}
+
 .slim-rect img.blue {
   filter: brightness(0) saturate(100%) invert(52.5%) sepia(50.9%) saturate(1143.8%) hue-rotate(172deg) brightness(84.8%) contrast(94.5%);
+}
+
+.slim-rect img.orange {
+  filter: brightness(0) saturate(100%) invert(50.6%) sepia(27.2%) saturate(1770.9%) hue-rotate(0deg) brightness(116.9%) contrast(105.3%);
 }
 
 .slim-rect img.yellow {
