@@ -1,3 +1,146 @@
-<div class="container">
-  <p>dashboard not implemented yet</p>
+<div class="dashboard">
+  <div class="greeting-row">
+    <div class="greeting">
+      <h1>{{ greeting() }}</h1>
+      <span class="date muted">{{ formattedDate() }}</span>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat-card" (click)="goTo('grades')">
+      <span class="stat-label ellipsis muted">Notendurschnitt</span>
+      <span class="stat-value ellipsis">{{ averageGrade() }}</span>
+      <span class="stat-sub ellipsis muted">{{ gradesCount() }} Noten</span>
+    </div>
+    <div class="stat-card" (click)="goTo('homework')">
+      <span class="stat-label ellipsis muted">Hausaufgaben</span>
+      <span class="stat-value ellipsis">{{ openHomeworkCount() }} offen</span>
+      <span class="stat-sub ellipsis muted">{{ todayHomeworkCount() }} heute fällig</span>
+    </div>
+    <div class="stat-card" (click)="goTo('exams')">
+      <span class="stat-label ellipsis muted">Nächste Prüfung</span>
+      <span class="stat-value ellipsis">{{ nextExamText() }}</span>
+      <span class="stat-sub ellipsis muted">{{ nextExamSubtext() }}</span>
+    </div>
+    <div class="stat-card" (click)="goTo('timetable')">
+      <span class="stat-label ellipsis muted">Nächste Stunde</span>
+      <span class="stat-value ellipsis">{{ nextLessonSubject() }}</span>
+      <span class="stat-sub ellipsis muted">{{ nextLessonSubtext() }}</span>
+    </div>
+  </div>
+
+  <div class="content-grid">
+    <div class="column column-left">
+      <section class="card today-card">
+        <div class="card-header">
+          <span class="card-title">Heute</span>
+          <button (click)="goTo('timetable')">Stundenplan</button>
+        </div>
+        <div class="lesson-list">
+          @for (lesson of todayLessons(); track lesson.entry.start_time) {
+            <div class="lesson-row" [class.current]="lesson.isCurrent">
+              <span class="lesson-time muted">{{ lesson.entry.start_time }}</span>
+              <span class="dot lesson-dot" [style.background-color]="subjectColor(lesson.subject?.color)"></span>
+              <span class="lesson-subject ellipsis">{{ lesson.subject?.name || 'Freie Stunde' }}</span>
+              @if (lesson.isCurrent) {
+                <span class="badge" style="background-color:var(--accent-color)">Jetzt</span>
+              }
+              <span class="lesson-room ellipsis muted">{{ lesson.entry.room || '' }}</span>
+            </div>
+          } @empty {
+            <div class="empty muted">Kein Stundenplan für heute</div>
+          }
+        </div>
+      </section>
+
+      <section class="card homework-card">
+        <div class="card-header">
+          <span class="card-title">Hausaufgaben</span>
+          <button (click)="goTo('homework')">Alle</button>
+        </div>
+        <div class="homework-groups">
+          @for (group of homeworkGroups(); track group.label) {
+            <div class="homework-group">
+              <span class="section-label muted">{{ group.label }}</span>
+              @for (homework of group.entries; track homework.id) {
+                <div class="homework-item">
+                  <input
+                    type="checkbox"
+                    title="Als erledigt markieren"
+                    (click)="toggleHomework(homework)"
+                  >
+                  <span class="dot" [style.background-color]="subjectColor(homework.subjectData?.color)"></span>
+                  <div class="homework-info">
+                    <span class="homework-name ellipsis">{{ homework.name }}</span>
+                    @if (homework.subjectData) {
+                      <span class="homework-subject muted">{{ homework.subjectData.name }}</span>
+                    }
+                  </div>
+                  @if (group.label === 'Demnächst') {
+                    <span class="homework-due muted">{{ formatShortDate(homework.due_date) }}</span>
+                  }
+                </div>
+              }
+            </div>
+          } @empty {
+            <div class="empty muted">Keine offenen Hausaufgaben</div>
+          }
+        </div>
+      </section>
+    </div>
+
+    <div class="column column-right">
+      <section class="card exams-card">
+        <div class="card-header">
+          <span class="card-title">Prüfungen</span>
+          <button (click)="goTo('exams')">Alle</button>
+        </div>
+        <div class="exam-list">
+          @for (exam of upcomingExams().slice(0, 4); track exam.id) {
+            <div
+              class="exam-row"
+            >
+              <span class="dot" [style.background-color]="subjectColor(exam.subjectData?.color)"></span>
+              <div class="exam-info">
+                <span class="exam-name ellipsis">
+                  {{ exam.subjectData?.name }}
+                  @if (exam.description) {
+                    — {{ exam.description }}
+                  }
+                </span>
+                <span class="exam-date muted">{{ examDateText(exam) }}</span>
+              </div>
+              @if (daysLeft(exam.date) >= 0) {
+                <span class="badge" [style.background-color]="examBadgeColor(daysLeft(exam.date))">
+                  {{ examRelativeText(daysLeft(exam.date)) }}
+                </span>
+              }
+            </div>
+          } @empty {
+            <div class="empty muted">Keine anstehenden Prüfungen</div>
+          }
+        </div>
+      </section>
+
+      <section class="card subjects-card">
+        <div class="card-header">
+          <span class="card-title">Fächer ({{ subjectsService.subjectData().length }})</span>
+          <button (click)="goTo('subjects')">Alle</button>
+        </div>
+        <div class="subject-list">
+          @for (item of subjectGrades(); track item.subject.id) {
+            <div class="subject-row" (click)="openSubjectDetails(item.subject)">
+              <span class="subject-name ellipsis">{{ item.subject.name }}</span>
+              <div class="grade-track">
+                <div class="grade-bar" [style.background-color]="item.barColor" [style.width.%]="item.barWidth"></div>
+              </div>
+              <span class="subject-grade">{{ formatGrade(item.averageGrade) }}</span>
+            </div>
+          } @empty {
+            <div class="empty muted">Keine Noten eingetragen</div>
+          }
+        </div>
+      </section>
+    </div>
+  </div>
 </div>

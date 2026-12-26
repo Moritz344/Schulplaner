@@ -1,9 +1,292 @@
-.container {
+.dashboard,
+.column,
+.stat-card,
+.card,
+.greeting-row,
+.actions,
+.card-header,
+.lesson-list,
+.exam-list,
+.subject-list,
+.lesson-row,
+.homework-item,
+.exam-row,
+.subject-row,
+.homework-info,
+.exam-info {
+  display: flex;
+}
+.dashboard,
+.column,
+.stat-card,
+.card,
+.lesson-list,
+.exam-list,
+.subject-list,
+.homework-info,
+.exam-info {
+  flex-direction: column;
+}
+.greeting-row,
+.card-header {
+  justify-content: space-between;
+}
+.card-header,
+.lesson-row,
+.homework-item,
+.subject-row {
+  align-items: center;
+}
+.dashboard {
   position: absolute;
-  top: 60px;
-  left: 210px;
-  right: 10px;
-  margin: 10px;
-  width: auto;
+  inset: 60px 25px 25px 210px;
+  padding-top: 35px;
   user-select: none;
+}
+.greeting-row {
+  align-items: flex-start;
+  height: 55px;
+  margin-bottom: 17px;
+}
+.greeting h1 {
+  margin: 0;
+  font-size: 28px;
+  line-height: 32px;
+}
+.greeting .date {
+  display: block;
+  margin-top: 3px;
+  font-size: 16px;
+  margin-left: 3px;
+}
+.actions {
+  gap: 10px;
+  -webkit-app-region: no-drag;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  height: 98px;
+  margin-bottom: 22px;
+}
+.stat-card,
+.card {
+  background: var(--bg-card);
+  border-radius: 10px;
+}
+.stat-card {
+  padding: 18px 17px 14px;
+  cursor: pointer;
+}
+.stat-card:hover {
+  background: var(--bg-card-hover);
+}
+.stat-label,
+.section-label,
+.badge {
+  font-size: 14px;
+  line-height: 16px;
+  letter-spacing: 0.5px;
+}
+.stat-value {
+  margin-top: 12px;
+  font-size: 24px;
+  line-height: 26px;
+}
+.stat-sub {
+  margin-top: 6px;
+  font-size: 12px;
+}
+.content-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 19px;
+  flex: 1;
+  min-height: 0;
+}
+.column {
+  gap: 18px;
+  min-height: 0;
+}
+.card {
+  padding: 16px 17px;
+  min-height: 0;
+}
+.column-left .today-card {
+  flex: 198 1 0;
+}
+.column-left .homework-card {
+  flex: 296 1 0;
+}
+.column-right .exams-card {
+  flex: 298 1 0;
+}
+.column-right .subjects-card {
+  flex: 196 1 0;
+}
+.card-header {
+  margin-bottom: 14px;
+  flex-shrink: 0;
+}
+.card-title {
+  font-size: 18px;
+  line-height: 22px;
+}
+.dot,
+.badge {
+  display: inline-block;
+}
+.dot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.badge {
+  padding: 4px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+.lesson-list,
+.homework-groups,
+.exam-list,
+.subject-list {
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+.lesson-list {
+  gap: 2px;
+}
+.exam-list {
+  gap: 6px;
+}
+.subject-list {
+  gap: 4px;
+}
+.lesson-row {
+  height: 30px;
+  margin: 0 -8px;
+  padding: 0 8px;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+.lesson-row.current {
+  background: rgba(53, 132, 228, 0.15);
+  box-shadow: inset 3px 0 0 var(--accent-color);
+}
+.lesson-time {
+  width: 74px;
+  padding-left: 2px;
+  font-size: 12px;
+}
+.lesson-dot {
+  opacity: 0.65;
+  margin-right: 13px;
+}
+.lesson-subject {
+  flex: 1;
+  min-width: 0;
+  font-size: 14px;
+}
+.lesson-row .badge {
+  margin-right: 24px;
+}
+.lesson-room {
+  min-width: 110px;
+  text-align: right;
+  font-size: 12px;
+}
+.section-label {
+  margin: 0px 0 10px 3px;
+}
+.homework-item {
+  gap: 15px;
+  margin: 0 0 14px 2px;
+}
+.checkbox {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 2px solid var(--text-muted);
+  border-radius: 50%;
+  background: transparent;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.checkbox:hover {
+  background: var(--ghost-hover);
+  border-color: var(--text-color);
+}
+.homework-info,
+.exam-info {
+  min-width: 0;
+  flex: 1;
+}
+.homework-name {
+  font-size: 16px;
+  line-height: 17px;
+}
+.homework-subject,
+.exam-date {
+  font-size: 13px;
+  line-height: 14px;
+}
+.homework-due {
+  font-size: 11px;
+  white-space: nowrap;
+}
+.exam-row {
+  align-items: flex-start;
+  gap: 12px;
+  padding: 8px 9px 8px 18px;
+  margin: 0 -9px;
+  border-radius: 10px;
+}
+.exam-row .dot {
+  margin-top: 4px;
+}
+.exam-name {
+  font-size: 14px;
+  line-height: 16px;
+}
+.exam-date {
+  margin-top: 3px;
+}
+.subject-row {
+  gap: 12px;
+  height: 32px;
+  cursor: pointer;
+}
+.subject-name {
+  width: 68px;
+  flex-shrink: 0;
+  font-size: 13px;
+}
+.grade-track {
+  flex: 1;
+  height: 6px;
+}
+.grade-bar {
+  height: 6px;
+  border-radius: 3px;
+}
+.subject-grade {
+  width: 28px;
+  flex-shrink: 0;
+  text-align: right;
+  font-size: 13px;
+}
+.ellipsis {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.muted {
+  color: var(--text-muted);
+}
+.empty {
+  padding: 12px 3px;
+  font-size: 16px;
 }
